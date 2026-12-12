@@ -25,7 +25,7 @@ body {
   flex-direction: column;
 }
 body.light {
-  --bg: #f5f8fb;
+  --bg: #dce5ed;
   --text: #101c2a;
   --secondary: #30485e;
   --accent: #006488;
