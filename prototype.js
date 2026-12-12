@@ -93,6 +93,7 @@ function apparatus() {
   }
 }
 
+const h = 53, w = 43, d = 18
 const blocks = []
 for (let z = -1; z <= 1; z++) {
   for (let x = -1; x <= 1; x++) {
@@ -100,43 +101,26 @@ for (let z = -1; z <= 1; z++) {
   }
 }
 blocks.sort((a,b) => a.x+a.y+a.z-b.x-b.y-b.z)
-function cube(x, y, core, shade, flash) {
+function cube(x, y, core, covered) {
   ctx.save()
   ctx.translate(x, y)
-  const h = 53, w = 43, d = 18
-  const top = core ? ['#f9ffff','#60edff'] : ['#b3cce2','#526e8b','#243950','#85a1b8']
-  const left = core ? ['#53eaff','#008cce'] : ['#455e79','#14253c','#324961']
-  const right = core ? ['#c5ffff','#00bbf2'] : ['#192c45','#07111f','#22354a']
-  function face(points, colors, dx, dy) {
+  ctx.lineWidth = 2.5 * 800 / canvas.width
+  ctx.lineJoin = 'round'
+  function face(points, color) {
     ctx.beginPath()
     for (const [X,Y] of points) ctx.lineTo(X,Y)
     ctx.closePath()
-    ctx.fillStyle = gradient(ctx, ...points[0], dx, dy, colors)
+    ctx.fillStyle = ctx.strokeStyle = core ? '#83edff' : color
     ctx.fill()
-    if (shade || flash) {
-      ctx.fillStyle = `rgba(112,218,255,${shade+flash*.65})`
-      ctx.fill()
-    }
-    ctx.strokeStyle = core ? '#ecffff' : '#badaf4be'
-    ctx.lineWidth = 1.15
     ctx.stroke()
-    ctx.save()
-    ctx.clip()
-    ctx.lineWidth = 4.8
-    ctx.strokeStyle = '#c6edff29'
-    ctx.stroke()
-    ctx.restore()
   }
-  face([[-w,0],[0,d],[0,d+h],[-w,h]], left, 36, h)
-  face([[0,d],[w,0],[w,h],[0,d+h]], right, 45, 36)
-  face([[-w,0],[0,-d],[w,0],[0,d]], top, 67, 20)
-  line(ctx, -w,0,0,d,'#eefaffcc',1.4)
-  line(ctx, 0,d,w,0,'#bcf5ff',1.1)
-  if (core || flash > .1) glow(ctx, 0, 18, 81, 77, core ? '#3eefffbb' : '#96ebff66')
+  if (!covered[1]) face([[-w,0],[0,d],[0,d+h],[-w,h]], '#54728c')
+  if (!covered[0]) face([[0,d],[w,0],[w,h],[0,d+h]], '#2c435b')
+  if (!covered[2]) face([[-w,0],[0,-d],[w,0],[0,d]], '#a7bed1')
   ctx.restore()
 }
 
-let time = 4.9
+let time = 5.2
 function draw() {
   const t = time % 10
   const shape = Math.floor(time / 10) % 3
@@ -156,19 +140,25 @@ function draw() {
     line(ctx,x,y,x,y+1.8+i%3,light ? '#0085ba' : '#a2ebff',i%3 ? 1 : 2)
   }
   const center = 302 - deploy*235 - 4*Math.sin(t*1.5)
-  for (const {x,y,z,rank} of blocks) {
-    if (shape === 0 && ((x===1 && y===1 && z>=0) || (x===-1 && y===1 && z===1))) continue
-    if (shape === 1 && rank > 1 && z !== -1 && !(x===0 && z===0)) continue
-    if (shape === 2 && rank > 1 && (x!==0 && y!==0 || z===1)) continue
+  ctx.globalAlpha = power*(1-deploy)
+  glow(ctx,400,center,165,158,'#04cbff66')
+  const active = blocks.filter(({x,y,z,rank}) => {
+    if (shape === 0) return !((x===1 && y===1 && z>=0) || (x===-1 && y===1 && z===1))
+    if (shape === 1) return rank <= 1 || z === -1 || (x===0 && z===0)
+    return rank <= 1 || ((x===0 || y===0) && z!==1)
+  })
+  const occupied = (x,y,z) => active.some(b => b.x===x && b.y===y && b.z===z)
+  for (const {x,y,z,rank} of active) {
     const start = rank ? .6 + rank*.65 + ((x*3+y*5+z*7+20)%9)*.13 : .25
     const progress = ease((t-start)/1.55)
     if (!progress) continue
     const gap = 1-progress
-    const X = 400+(x-y)*(46+gap*66)
-    const Y = center+(x+y)*(19.5+gap*22)-z*(58+gap*70)+gap*56
+    const spacing = 1 + gap*.75
+    const X = 400+(x-y)*w*spacing
+    const Y = center+((x+y)*d-z*h)*spacing+gap*56
     ctx.globalAlpha = progress*(1-ease((deploy-.3)/.7))
-    cube(X,Y,!rank,rank && (x+y+z+3)%3===0 ? .12 : 0,gap)
-    if (!rank) glow(ctx,X,Y,165,158,'#04cbff66')
+    const covered = t >= 5.15 ? [occupied(x+1,y,z), occupied(x,y+1,z), occupied(x,y,z+1)] : []
+    cube(X,Y,!rank,covered)
   }
   ctx.globalAlpha = power*(1-deploy)
   glow(ctx,400,center+63,110,82,'#16caff47')

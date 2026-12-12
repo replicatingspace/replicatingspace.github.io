@@ -5,7 +5,6 @@ body {
   --secondary: #afbdcc;
   --accent: #80e3ff;
   --rule: #ffffff24;
-  --panel: #17212d;
   background: var(--bg);
   color: var(--text);
   font: 400 16px/1.5 'Helvetica Neue', Arial, sans-serif;
@@ -21,7 +20,6 @@ body.light {
   --secondary: #475f75;
   --accent: #00789e;
   --rule: #10203033;
-  --panel: white;
 }
 header, footer, .brand, button { display: flex; align-items: center }
 header, footer { justify-content: space-between }
