@@ -2,7 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>replicating.space</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>replicating.space — Software factory</title>
+    <meta name="description" content="We build small, adaptable software services designed for distinct needs, all built on shared foundations.">
+    <link rel="stylesheet" href="prototype.css">
+    <script defer src="prototype.js"></script>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+          <path d="M1 11 20 1l19 10-19 10z"/>
+          <path d="m1 17 4-2 15 8 15-8 4 2-19 10z" transform="translate(0 2)"/>
+          <path fill="var(--accent)" d="m1 27 4-2 15 8 15-8 4 2-19 10z"/>
+        </svg>replicating.space
+      </div>
+      <button id="theme" aria-label="Switch to light theme">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></g>
+          <path id="moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </header>
+    <main>
+      <h1>Common foundations. <span>Uncommon possibilities.</span></h1>
+      <p class="intro">We build small, adaptable software services designed for distinct needs. Independently deployed, individually tailored, and built upon shared foundations.</p>
+      <figure>
+        <canvas role="img" aria-label="A fabrication platform assembles translucent blocks around a shared core, releasing a different structure each cycle."></canvas>
+      </figure>
+      <p class="closing">Software should adapt to its environment. <span>Not the other way around.</span></p>
+    </main>
+    <footer>
+      <span>© 2026 replicating.space</span>
+      <button id="motion" hidden><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 2h2v10H3zm6 0h2v10H9z"/></svg><span>Pause animation</span></button>
+    </footer>
+  </body>
 </html>
