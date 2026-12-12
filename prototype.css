@@ -27,9 +27,9 @@ body {
 body.light {
   --bg: #f5f8fb;
   --text: #101c2a;
-  --secondary: #475f75;
-  --accent: #00789e;
-  --rule: #10203033;
+  --secondary: #30485e;
+  --accent: #006488;
+  --rule: #10203052;
 }
 header, footer, .brand, button { display: flex; align-items: center }
 header, footer { justify-content: space-between }

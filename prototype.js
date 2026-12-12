@@ -47,12 +47,11 @@ function ring(y, r, color, width = 1, start = 0, end = tau) {
   }
 }
 function apparatus() {
-  const hair = light ? '#23587835' : '#85c3ff35'
-  const ice = light ? '#067fa7' : '#aeedff'
+  const hair = light ? '#164f746e' : '#85c3ff35'
   const metal = gradient(b, 182, 0, 436, 0, ['#17263b','#63788d','#1b2c40','#091220','#32465b','#8294a4','#19283d','#060d18','#3c5169','#101b2b','#647e95'])
   glow(b, 400, 397, 380, 380, light ? '#83c5e040' : '#224c7575')
   for (let i = -9; i <= 9; i++) {
-    for (const dir of [-1, 1]) line(b, 0, 560 + i*42 - dir*167, 800, 560 + i*42 + dir*167, light ? '#30628916' : '#98cfff12')
+    for (const dir of [-1, 1]) line(b, 0, 560 + i*42 - dir*167, 800, 560 + i*42 + dir*167, light ? '#30628926' : '#98cfff12')
   }
   for (const r of [246, 275, 342]) ring(565, r, hair)
   for (let i = 0; i < 120; i++) {
@@ -79,7 +78,7 @@ function apparatus() {
     const a = i*tau/16
     ring(549, 197, '#071422', 10, a, a+.012)
     ring(549, 197, '#cef6ff', 2, a+.022, a+.063)
-    ring(549, 178, ice, 2, a+.09, a+.32)
+    ring(549, 178, '#aeedff', 2, a+.09, a+.32)
     if (i < 8) ring(562, 218, '#c4faff', 2, a+.07, a+.31)
   }
   for (let r = 42; r < 150; r += 22) ring(549, r, '#65ceff55', .7)
@@ -89,7 +88,8 @@ function apparatus() {
     const x = 400 + 151*Math.sin(i*27)
     const y = 548 + Math.cos(i*27)*53
     const top = 115 + (i*73)%300
-    line(b, x, top, x, y, gradient(b, x, top, 0, y-top, ['#62ceff00',light ? '#0084bd41' : '#88e7ff55']), i%4 ? .55 : 1)
+    const beam = light ? ['#00639500','#00639570','#00639599','#92edff99'] : ['#62ceff00','#88e7ff55']
+    line(b, x, top, x, y, gradient(b, x, top, 0, y-top, beam), i%4 ? (light ? .85 : .55) : 1)
   }
 }
 
@@ -116,7 +116,7 @@ function cube(x, y, core, covered) {
   }
   if (!covered[1]) face([[-w,0],[0,d],[0,d+h],[-w,h]], '#54728c')
   if (!covered[0]) face([[0,d],[w,0],[w,h],[0,d+h]], '#2c435b')
-  if (!covered[2]) face([[-w,0],[0,-d],[w,0],[0,d]], '#a7bed1')
+  if (!covered[2]) face([[-w,0],[0,-d],[w,0],[0,d]], light ? '#88a9c3' : '#a7bed1')
   ctx.restore()
 }
 
@@ -131,13 +131,14 @@ function draw() {
   ctx.globalAlpha = power
   glow(ctx,400,534,178,138,'#34cbff56')
   glow(ctx,400,546,110,15,'#d9ffffcd')
+  const spark = light ? gradient(ctx,0,462,0,54,['#005786','#a2ebff']) : '#a2ebff'
   for (let i = 1; i <= 164; i++) {
     const a = i*41.17
     const f = (i*.618 + t*(.1 + i%4*.03))%1
     const x = 400 + Math.cos(a)*(40+i%117)
     const y = 550 + Math.sin(a)*38 - f*(185+i%5*63)
     ctx.globalAlpha = power*Math.sin(f*3.14)*.85
-    line(ctx,x,y,x,y+1.8+i%3,light ? '#0085ba' : '#a2ebff',i%3 ? 1 : 2)
+    line(ctx,x,y,x,y+1.8+i%3,spark,i%3 ? (light ? 1.5 : 1) : 2)
   }
   const center = 302 - deploy*235 - 4*Math.sin(t*1.5)
   ctx.globalAlpha = power*(1-deploy)
