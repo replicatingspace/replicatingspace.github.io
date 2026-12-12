@@ -1,3 +1,13 @@
+@font-face {
+  font-family: 'Monaspace Neon';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/monaspace-neon@5.3.1/files/monaspace-neon-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Monaspace Radon';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/monaspace-radon@5.3.1/files/monaspace-radon-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
 * { box-sizing: border-box }
 body {
   --bg: #06090e;
@@ -7,7 +17,7 @@ body {
   --rule: #ffffff24;
   background: var(--bg);
   color: var(--text);
-  font: 400 16px/1.5 'Helvetica Neue', Arial, sans-serif;
+  font: 400 16px/1.5 Manrope, Arial, sans-serif;
   margin: auto;
   width: min(87%, 1580px);
   min-height: 100svh;
@@ -24,7 +34,8 @@ body.light {
 header, footer, .brand, button { display: flex; align-items: center }
 header, footer { justify-content: space-between }
 header { padding-top: clamp(28px, 5vh, 64px) }
-.brand { font-size: 23px; letter-spacing: -.055em; gap: 13px; font-weight: 500 }
+.brand, h1, footer { font-family: 'Monaspace Neon', monospace }
+.brand { font-size: 18px; letter-spacing: -.035em; gap: 13px }
 button { background: none; padding: 0; border: 0; font: inherit; color: inherit; cursor: pointer; justify-content: center; min-height: 44px }
 button:hover { color: var(--accent) }
 #theme { border: 1px solid var(--rule); border-radius: 50%; width: 44px }
@@ -44,12 +55,13 @@ h1, p { position: relative; z-index: 1 }
 h1 {
   grid-area: title;
   align-self: end;
-  font-size: min(4.56vw, 83px);
-  line-height: 1.1;
+  font-size: min(3.63vw, 66px);
+  line-height: 1.22;
   font-weight: 400;
-  letter-spacing: -.062em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
+h1 em { font-family: 'Monaspace Radon', 'Monaspace Neon', monospace; font-style: normal }
 h1 span { display: block; color: var(--secondary) }
 .intro {
   grid-area: copy;
@@ -66,19 +78,19 @@ h1 span { display: block; color: var(--secondary) }
 figure { grid-area: art; position: relative; height: min(43vw, 760px); pointer-events: none }
 canvas { position: absolute; width: 145%; left: 48%; top: 50%; transform: translate(-50%,-50%); mask-image: radial-gradient(ellipse,black 53%, transparent 71%) }
 html { overflow-x: clip }
-footer { border-top: 1px solid var(--rule); padding-block: clamp(15px, 2.8vh, 40px); color: var(--secondary); font-size: 14px }
+footer { border-top: 1px solid var(--rule); padding-block: clamp(15px, 2.8vh, 40px); color: var(--secondary); font-size: 12px }
 #motion { gap: 9px }
 @media (max-width: 850px) {
   body { max-width: 570px }
-  .brand { font-size: 19px; gap: 10px }
+  .brand { gap: 10px }
   .brand svg { width: 31px }
   header { padding-top: 18px }
   main { display: flex; align-items: stretch; flex-direction: column; justify-content: center; padding: 54px 0 42px }
-  h1 { font-size: min(8vw, 52px); align-self: start }
+  h1 { font-size: min(6.35vw, 41px); align-self: start }
   figure { height: min(88vw, 480px); order: 1 }
   canvas { width: 120%; left: 50% }
   .intro { font-size: 16px; line-height: 1.55 }
   .closing { order: 2 }
   .closing::before { margin: 16px 0 }
-  footer { font-size: 12px }
+  footer { font-size: min(3vw, 12px) }
 }
